@@ -235,3 +235,21 @@ html[data-bloom] main .bloom-stat-paper button:is(.active,.primary){background:#
 html[data-bloom] main .bloom-stat-paper button:is(.active,.primary) *{color:inherit!important}
 html[data-bloom] main .bloom-stat-paper :is(input,select,textarea){background:#FFFDF8!important;color:#374438!important;border-color:#82917D}
 html[data-bloom] main .bloom-stat-paper button:focus-visible{outline:2px solid #465244;outline-offset:2px}
+
+/* v5042: content-sized daily cards */
+html[data-bloom] .daily-quests .quest{height:auto;min-height:0;grid-template-columns:44px minmax(0,1fr) 44px 44px;grid-template-rows:auto auto;gap:4px 6px;align-items:start;padding:8px;align-content:start}
+html[data-bloom] .daily-quests .quest>button:first-child{grid-column:1;grid-row:1;align-self:start}
+html[data-bloom] .daily-quests .quest>span{display:block;grid-column:2/-1;grid-row:1;min-height:0;height:auto;padding:0;line-height:1.35}
+html[data-bloom] .daily-quests .quest>button:nth-of-type(2){grid-column:3;grid-row:2;margin:0}
+html[data-bloom] .daily-quests .quest>button:nth-of-type(3){grid-column:4;grid-row:2;margin:0}
+html[data-bloom] .daily-quests .quest>span:has(.quest-feedback:not([open])){position:relative;padding-bottom:0}
+html[data-bloom] .daily-quests .quest-feedback{margin:2px 0 0;padding:0;min-height:0;height:auto}
+html[data-bloom] .daily-quests .quest-feedback summary{min-height:44px;display:list-item;padding:0;line-height:44px}
+html[data-bloom] .daily-quests .quest:has(>button:nth-of-type(2)):has(.quest-feedback:not([open]))>span{grid-row:1/3}
+html[data-bloom] .daily-quests .quest:has(>button:nth-of-type(2)):has(.quest-feedback:not([open])) .quest-feedback{padding-inline-end:100px}
+html[data-bloom] .daily-quests .quest:has(>button:nth-of-type(2)):has(.quest-feedback:not([open]))>button:nth-of-type(n+2){align-self:end;z-index:1}
+html[data-bloom] :is(.personal-tasks .personal-row,.bloom-habits .habit-row){height:auto;min-height:0;align-items:start;align-content:start;padding-block:6px}
+html[data-bloom] :is(.personal-tasks .personal-row,.bloom-habits .habit-row)>button{min-height:44px;min-width:44px}
+html[data-bloom] .personal-tasks .personal-row{grid-template-columns:44px minmax(0,1fr) auto}
+html[data-bloom] .bloom-habits .habit-row{grid-template-columns:44px minmax(0,1fr)}
+html[data-bloom] .bloom-habits .habit-row>span:only-child{grid-column:1/-1}
