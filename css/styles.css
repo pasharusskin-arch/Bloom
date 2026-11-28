@@ -286,3 +286,6 @@ html[data-bloom] .profile-options .bloom-text-action{background:transparent;bord
 .academy-shell .bloom-butterfly::after{transform:rotate(-22deg)}
 .academy-shell .bloom-butterfly svg{width:48px;height:auto;opacity:.9}
 .academy-shell .bloom-butterfly:not(.fluttering) :is(.butterfly-left,.butterfly-right){animation:none}
+
+/* v5047 original map territory crops */
+.academy-shell .bloom-region-crop{overflow:hidden;aspect-ratio:340/220;max-height:300px}
