@@ -253,3 +253,12 @@ html[data-bloom] :is(.personal-tasks .personal-row,.bloom-habits .habit-row)>but
 html[data-bloom] .personal-tasks .personal-row{grid-template-columns:44px minmax(0,1fr) auto}
 html[data-bloom] .bloom-habits .habit-row{grid-template-columns:44px minmax(0,1fr)}
 html[data-bloom] .bloom-habits .habit-row>span:only-child{grid-column:1/-1}
+
+/* v5043: compact habit section */
+html[data-bloom] .bloom-habits .habit-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+html[data-bloom] .bloom-habits .habit-header h2{margin:0;min-width:0;flex:1}
+html[data-bloom] .bloom-habits .habit-header-actions{display:flex;gap:6px;flex:none;align-items:center}
+html[data-bloom] .bloom-habits .habit-header-actions button{width:44px;min-width:44px;height:44px;padding:0;margin:0}
+html[data-bloom] .bloom-habits .habit-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+html[data-bloom] .bloom-habits .habit-nav button{width:100%;min-width:0;min-height:44px;margin:0;padding:8px 4px}
+html[data-bloom] .bloom-habits>p.muted{margin:8px 0}
