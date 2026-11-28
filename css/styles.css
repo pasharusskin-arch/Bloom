@@ -291,3 +291,9 @@ html[data-bloom] .profile-options .bloom-text-action{background:transparent;bord
 .academy-shell .bloom-region-crop{overflow:hidden;aspect-ratio:547/923;max-height:none}
 
 .bloom-hotspot svg{display:block;margin:auto;pointer-events:none}.bloom-hotspot:active{filter:drop-shadow(0 0 6px #d8b66c)}
+
+/* v5051 visible paw markers */
+.bloom-new-map .bloom-hotspot span{width:44px;height:44px;flex:none;background:#fff5e3f5;color:#65472e;border:1.5px solid #c5a063;box-shadow:0 0 8px 2px #fff3c9,0 2px 5px #60472d44;animation:bloomPawGlow 3s ease-in-out infinite}
+.bloom-new-map .bloom-hotspot svg{width:26px;height:26px;margin:0}
+@keyframes bloomPawGlow{50%{box-shadow:0 0 13px 3px #fff3c9,0 2px 5px #60472d44}}
+@media(prefers-reduced-motion:reduce){.bloom-new-map .bloom-hotspot span{animation:none}}
