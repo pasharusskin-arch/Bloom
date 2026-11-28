@@ -289,3 +289,5 @@ html[data-bloom] .profile-options .bloom-text-action{background:transparent;bord
 
 /* v5047 original map territory crops */
 .academy-shell .bloom-region-crop{overflow:hidden;aspect-ratio:547/923;max-height:none}
+
+.bloom-hotspot svg{display:block;margin:auto;pointer-events:none}.bloom-hotspot:active{filter:drop-shadow(0 0 6px #d8b66c)}
