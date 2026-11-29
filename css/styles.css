@@ -428,3 +428,6 @@ html[data-bloom] .atlas-reflection{display:grid;gap:16px;min-width:0}html[data-b
 
 /* v5102 gentle navigation */
 .atlas-care{line-height:1.55;font-size:14px;border-radius:16px;padding:14px 16px}.atlas-reflection>button[onclick="atlasDefer()"],.atlas-reflection>button[onclick="atlasPause()"]{background:transparent;border:0;min-height:44px;color:inherit;box-shadow:none}
+
+/* v5103 personal insights */
+.atlas-personal-grid .atlas-insight-wide{grid-column:1/-1;min-height:84px;text-align:left}.atlas-insights{display:grid;gap:12px;min-width:0}.atlas-insights>h2{margin:0}.atlas-insights label{display:grid;gap:6px}.atlas-insights textarea{width:100%;box-sizing:border-box;font-size:16px;line-height:1.6;min-height:180px}.atlas-insight-card{border-left:5px solid var(--insight-color);margin:0;overflow-wrap:anywhere}.atlas-insight-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.atlas-insight-card details{margin-top:10px}.atlas-insight-card .self-answer-text{white-space:pre-wrap;font-size:17px;line-height:1.6}.atlas-insights button{min-height:44px}
