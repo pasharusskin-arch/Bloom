@@ -394,3 +394,6 @@ html[data-bloom] .journal-calendar button.photo-day .journal-date-number{align-s
 html[data-bloom] .journal-calendar button.today-date{box-shadow:inset 0 0 0 2px #c5a15b;border-color:#c5a15b}
 html[data-bloom] .journal-calendar button.today-date::after{content:'';position:absolute;inset:0;border:2px solid #c5a15b;border-radius:inherit;pointer-events:none;z-index:2}
 html[data-bloom] .journal-calendar button.selected-day{outline:2px solid var(--at-ink);outline-offset:1px}
+
+/* v5064: journal photo album */
+.journal-view-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.journal-view-tabs button{min-height:44px}.journal-album section+section{margin-top:22px}.journal-album h3{margin:12px 0 8px;text-transform:capitalize}.journal-album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.journal-album-grid button{display:block;position:relative;aspect-ratio:1;width:100%;min-width:0;padding:0;overflow:hidden;border-radius:10px;border:0;background:var(--at-card)}.journal-album-grid img{display:block;width:100%;height:100%;object-fit:cover}
