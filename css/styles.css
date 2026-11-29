@@ -297,3 +297,6 @@ html[data-bloom] .profile-options .bloom-text-action{background:transparent;bord
 .bloom-new-map .bloom-hotspot svg{width:26px;height:26px;margin:0}
 @keyframes bloomPawGlow{50%{box-shadow:0 0 13px 3px #fff3c9,0 2px 5px #60472d44}}
 @media(prefers-reduced-motion:reduce){.bloom-new-map .bloom-hotspot span{animation:none}}
+
+/* Self discovery v5055 */
+.self-question{position:relative;cursor:pointer;padding:48px 20px 30px;gap:12px}.self-question h2{margin:0}.self-question .self-heart{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent!important;color:#956c77!important;font-size:30px;line-height:1;box-shadow:none}.self-question .self-heart.selected{color:#b66c86!important}.self-actions.self-nav{justify-content:center;gap:24px}.self-actions.self-nav button{flex:0 0 48px;width:48px;height:48px;border-radius:50%;font-size:24px;padding:0}.character-tabs button[onclick*="chooseJourney"]{min-width:0;padding-inline:3px;font-size:clamp(10px,2.7vw,14px);overflow-wrap:normal;word-break:normal;white-space:nowrap}.character-tabs button[onclick*="chooseJourney('self')"]{flex:1.55}
