@@ -331,3 +331,21 @@ html[data-bloom] .atlas-page,html[data-bloom] .atlas-answer{--at-ink:#46341f;--a
 html[data-bloom] .bloom-stat-paper{--bloom-link:#36553b}
 html[data-bloom] .journal-calendar button.selected-day{background:var(--at-ink)!important;color:var(--at-card)!important}
 html[data-bloom] .journal-calendar button.selected-day *{color:inherit!important}
+
+/* v5058: shared form and dialog surfaces */
+html[data-bloom]{--bloom-focus:var(--at-ink);--bloom-field-border:#827b70}
+html[data-bloom=day]{--bloom-field-border:#71816d}
+html[data-bloom=evening]{--bloom-field-border:#796274}
+html[data-bloom=night]{--bloom-focus:#E3C78B;--bloom-field-border:#a0abc1}
+html[data-bloom] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){min-height:44px;border:1px solid var(--bloom-field-border);border-radius:12px;max-width:100%;font-size:16px;box-sizing:border-box}
+html[data-bloom] :is(input,textarea)::placeholder{opacity:1;color:var(--at-muted)}
+html[data-bloom] :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--bloom-focus);outline-offset:3px}
+html[data-bloom] :is(.bloom-form-actions,.habit-form>.row,.profile-main-actions,.profile-exit-actions,.self-tabs,.section-help .row) button{min-height:44px;white-space:normal;overflow-wrap:normal;line-height:1.3}
+html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog,dialog.bloom-chat){background:var(--at-card)!important;color:var(--at-ink)!important;border:1px solid var(--at-border);border-radius:24px;max-width:calc(100% - 24px);max-height:85dvh;margin:auto;box-shadow:0 12px 50px #0004}
+html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog,dialog.bloom-chat)::backdrop{background:rgba(20,24,30,.52)}
+html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog) :is(h1,h2,h3,label){color:var(--at-ink)!important}
+html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog) :is(small,.muted){color:var(--at-muted)!important}
+html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog) button:is(.primary,.active){background:var(--at-ink)!important;color:var(--at-card)!important}
+html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog) button:is(.primary,.active) *{color:inherit!important}
+html[data-bloom] .atlas-page{--bloom-field-border:#967344;--bloom-focus:#70563c}
+html[data-bloom] .bloom-stat-paper{--bloom-field-border:#82917d;--bloom-focus:#465244}
