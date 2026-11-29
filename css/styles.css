@@ -300,3 +300,18 @@ html[data-bloom] .profile-options .bloom-text-action{background:transparent;bord
 
 /* Self discovery v5055 */
 .self-question{position:relative;cursor:pointer;padding:48px 20px 30px;gap:12px}.self-question h2{margin:0}.self-question .self-heart{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent!important;color:#956c77!important;font-size:30px;line-height:1;box-shadow:none}.self-question .self-heart.selected{color:#b66c86!important}.self-actions.self-nav{justify-content:center;gap:24px}.self-actions.self-nav button{flex:0 0 48px;width:48px;height:48px;border-radius:50%;font-size:24px;padding:0}.character-tabs button[onclick*="chooseJourney"]{min-width:0;padding-inline:3px;font-size:clamp(10px,2.7vw,14px);overflow-wrap:normal;word-break:normal;white-space:nowrap}.character-tabs button[onclick*="chooseJourney('self')"]{flex:1.55}
+
+/* v5056: shared typography, preserving decorative icons and book styling */
+:root{--bloom-font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bloom-font-heading:Georgia,"Times New Roman",serif;--bloom-font-small:13px}
+html[data-bloom] body{font-family:var(--bloom-font-body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+html[data-bloom] main h1{font-family:var(--bloom-font-heading);font-size:clamp(30px,8vw,34px);line-height:1.18;font-weight:400;overflow-wrap:break-word}
+html[data-bloom] main h2{font-family:var(--bloom-font-heading);font-size:clamp(22px,5.8vw,24px);line-height:1.3;font-weight:400;overflow-wrap:break-word}
+html[data-bloom] main h3{line-height:1.35;overflow-wrap:break-word}
+html[data-bloom] main :is(p,label,summary){line-height:1.5}
+html[data-bloom] main :is(small,.muted){line-height:1.45}
+html[data-bloom] main .muted{font-size:14px}
+html[data-bloom] main small:not(.bloom-companion>small:first-child){font-size:var(--bloom-font-small)}
+html[data-bloom] :is(input,select,textarea){font-family:var(--bloom-font-body);font-size:16px;line-height:1.4}
+html[data-bloom] button{font-family:var(--bloom-font-body);line-height:1.3}
+html[data-bloom] .self-question h2{font-size:clamp(22px,6vw,26px);line-height:1.35}
+html[data-bloom] nav button{font-size:clamp(10px,2.7vw,12px);line-height:1.2}
