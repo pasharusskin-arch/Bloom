@@ -407,3 +407,9 @@ html[data-bloom] :is(.personal-form,.habit-form)>.row:has(button:is([onclick*="r
 html[data-bloom] :is(.personal-form,.habit-form,.card.controls,.journal-compose,.bloom-goal-dialog) button:is(.primary,[onclick="personalSave()"],[onclick="habitAdd()"]){background:var(--at-ink)!important;color:var(--at-card)!important;border-color:var(--at-ink)!important}
 html[data-bloom] :is(.personal-form,.habit-form)>.row>button[onclick*="false;render()"],html[data-bloom] .bloom-form-actions>button:not(.primary){background:var(--at-accent)!important;color:var(--at-ink)!important}
 html[data-bloom] :is(.card.controls,.journal-compose)>button.primary,html[data-bloom] .card.controls>p:has(>button.primary){margin-top:16px}
+
+/* v5079: distinct navigation levels */
+html[data-bloom] main .dynamics-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0;align-items:stretch}
+html[data-bloom] main .dynamics-tabs>button{width:100%;min-height:44px;margin:0;padding:8px 6px;font-size:13px;line-height:1.25;white-space:normal}
+html[data-bloom] main .dynamics-tabs+.card{margin-top:0}
+html[data-bloom] main .character-tabs+.row:not(.dynamics-tabs),html[data-bloom] main .character-tabs+.self-tabs{margin-top:16px}
