@@ -349,3 +349,18 @@ html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog) button:is(.pr
 html[data-bloom] :is(dialog.section-help,dialog.bloom-goal-dialog) button:is(.primary,.active) *{color:inherit!important}
 html[data-bloom] .atlas-page{--bloom-field-border:#967344;--bloom-focus:#70563c}
 html[data-bloom] .bloom-stat-paper{--bloom-field-border:#82917d;--bloom-focus:#465244}
+
+/* v5059: illustrated surfaces keep their own readable palette at all hours */
+html[data-bloom] main .academy-shell{--at-ink:var(--region-ink,#3d4863);--at-muted:var(--region-ink,#3d4863);--at-card:#f4efe5;--at-accent:#e3e6ef;--bloom-link:var(--at-ink);--bloom-focus:var(--at-ink);background:var(--region-bg,#e3e6ef)!important;color:var(--at-ink)!important}
+html[data-bloom] main .academy-shell .academy-card{background:#f4efe5!important;color:var(--at-ink)!important;border-color:#c4a575}
+html[data-bloom] main .academy-shell :is(h1,h2,h3,h4,p,small,.muted,label,summary){color:var(--at-ink)!important}
+html[data-bloom] main .academy-shell button{background:#f4efe5!important;color:var(--at-ink)!important;border-color:#c4a575}
+html[data-bloom] main .academy-shell button.academy-collect-card{background:linear-gradient(160deg,#f4efe5,var(--region-bg,#e3e6ef))!important;color:var(--at-ink)!important}
+html[data-bloom] main .academy-shell button:is(.active,.primary,.academy-spin,[aria-pressed=true]){background:var(--at-ink)!important;color:#fffaf2!important}
+html[data-bloom] main .academy-shell button:is(.active,.primary,.academy-spin,[aria-pressed=true]) *{color:inherit!important}
+html[data-bloom] main .academy-shell button.correct{background:#c6d8b7!important;color:#29452e!important}
+html[data-bloom] main .academy-shell button.correct *{color:inherit!important}
+html[data-bloom] main .academy-shell .collect-art{color:var(--at-ink)!important}
+html[data-bloom] .chat-bubble{--at-ink:#34483d;--at-muted:#465744;color:var(--at-ink)!important;--bloom-link:#36553b}
+html[data-bloom] .chat-bubble.chat-user,html[data-bloom] .chat-user{--at-ink:#40382f;--at-muted:#604e3e;color:var(--at-ink)!important;--bloom-link:#634b32}
+html[data-bloom] :is(.chat-bubble,.chat-user) :is(p,small,strong,b,.muted){color:inherit!important}
