@@ -364,3 +364,20 @@ html[data-bloom] main .academy-shell .collect-art{color:var(--at-ink)!important}
 html[data-bloom] .chat-bubble{--at-ink:#34483d;--at-muted:#465744;color:var(--at-ink)!important;--bloom-link:#36553b}
 html[data-bloom] .chat-bubble.chat-user,html[data-bloom] .chat-user{--at-ink:#40382f;--at-muted:#604e3e;color:var(--at-ink)!important;--bloom-link:#634b32}
 html[data-bloom] :is(.chat-bubble,.chat-user) :is(p,small,strong,b,.muted){color:inherit!important}
+
+/* v5060: responsive layout and content-sized cards */
+html[data-bloom] main{min-width:0;max-width:960px}
+html[data-bloom] main :is(.card,.hero,.daily-overview,.academy-shell,.atlas-page,.self-stack,.self-question){min-width:0;box-sizing:border-box}
+html[data-bloom] main :is(.card,.hero,.academy-card,.atlas-answer,.self-question) :is(p,h1,h2,h3,h4,label){overflow-wrap:break-word;word-break:normal}
+html[data-bloom] main :is(.row,.grid,.self-tabs,.character-tabs,.academy-collection,.academy-topics)>*{min-width:0}
+html[data-bloom] main :is(.card,.academy-card,.atlas-page) img{max-width:100%}
+html[data-bloom] .character-tabs:has(button[onclick*="chooseJourney"]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.8fr);gap:4px}
+html[data-bloom] .character-tabs button[onclick*="chooseJourney"]{width:100%;min-height:44px;font-size:clamp(11px,2.8vw,14px);padding:6px 2px;white-space:nowrap;letter-spacing:-.02em}
+html[data-bloom] .self-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html[data-bloom] .self-tabs button{padding:8px 4px;font-size:clamp(12px,3.3vw,15px)}
+html[data-bloom] .self-question{height:auto;min-height:280px}
+html[data-bloom] .academy-topics button{height:auto;overflow-wrap:break-word;word-break:normal}
+html[data-bloom] .academy-topics{grid-auto-rows:auto}
+html[data-bloom] .academy-collect-card strong{overflow-wrap:break-word;word-break:normal}
+html[data-bloom] .atlas-chapters button>span{min-width:0;overflow-wrap:break-word}
+@media(max-width:390px){html[data-bloom] main{padding-inline:12px}html[data-bloom] main .card{padding:14px}html[data-bloom] main .hero{padding:18px}html[data-bloom] .academy-card{padding:14px}html[data-bloom] .self-stack{margin-inline:8px}html[data-bloom] .journal-calendar{gap:3px}html[data-bloom] .bloom-habits .habit-header{flex-wrap:wrap}html[data-bloom] .character-tabs:has(button[onclick*="chooseJourney"]){grid-template-columns:repeat(4,minmax(0,1fr))}html[data-bloom] .character-tabs button[onclick*="chooseJourney('self')"]{grid-column:1/-1;font-size:14px}}
