@@ -463,3 +463,9 @@ html[data-bloom] .bloom-guide h2{text-align:center;line-height:1.3}
 html[data-bloom] .guide-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
 html[data-bloom] .guide-actions button{flex:1 1 100px;max-width:180px;min-height:44px}
 #section-help-text{text-align:left;line-height:1.6;white-space:pre-line}
+
+/* v5117 form spacing */
+html[data-bloom] textarea{box-sizing:border-box;max-height:none;overflow-y:hidden;resize:none;min-height:64px}
+html[data-bloom] :is(.daily-checkin,.daily-evening,#today-reflection) label{display:block;margin:16px 0 8px}
+html[data-bloom] :is(.daily-checkin,.daily-evening,#today-reflection) button.primary{margin-top:16px;width:100%;min-height:44px}
+html[data-bloom] #reflection-save:disabled{opacity:.7;cursor:default}
