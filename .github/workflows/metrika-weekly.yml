@@ -1,11 +1,10 @@
 name: BLOOM weekly analytics
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 5 * * 1'
 permissions: {}
 jobs:
   report:
+    if: false # Disabled pending private repository migration
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
