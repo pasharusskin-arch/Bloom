@@ -469,3 +469,9 @@ html[data-bloom] textarea{box-sizing:border-box;max-height:none;overflow-y:hidde
 html[data-bloom] :is(.daily-checkin,.daily-evening,#today-reflection) label{display:block;margin:16px 0 8px}
 html[data-bloom] :is(.daily-checkin,.daily-evening,#today-reflection) button.primary{margin-top:16px;width:100%;min-height:44px}
 html[data-bloom] #reflection-save:disabled{opacity:.7;cursor:default}
+
+/* v5124: accessible quantitative habit controls */
+html[data-bloom] .bloom-habits .habit-stepper{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center;margin:12px 0 8px;justify-content:initial}
+html[data-bloom] .bloom-habits .habit-stepper>button{box-sizing:border-box;min-width:0;width:100%;min-height:48px;margin:0;padding:8px;line-height:1.2;border-radius:14px;display:grid;place-items:center}
+html[data-bloom] .bloom-habits .habit-stepper>button:first-child,html[data-bloom] .bloom-habits .habit-stepper>button:last-child{width:48px;height:48px;font-size:26px;font-weight:500;background:var(--at-accent)!important;color:var(--at-ink)!important}
+html[data-bloom] .bloom-habits .habit-stepper>button:nth-child(2){background:transparent!important;color:var(--at-ink)!important;border:1px solid var(--at-border);font-size:16px;overflow-wrap:anywhere;white-space:normal}
