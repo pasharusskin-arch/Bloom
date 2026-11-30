@@ -1,0 +1,56 @@
+name: BLOOM weekly analytics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * 1'
+permissions: {}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch aggregate report
+        env:
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse,datetime, pathlib
+          from zoneinfo import ZoneInfo
+          token=os.environ['YANDEX_METRIKA_TOKEN']
+          def get(path,params):
+              req=urllib.request.Request('https://api-metrika.yandex.net/'+path+'?'+urllib.parse.urlencode(params),headers={'Authorization':'OAuth '+token})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  return json.load(r)
+          today=datetime.datetime.now(ZoneInfo('Europe/Moscow')).date()
+          monday=today-datetime.timedelta(days=today.weekday())
+          goals=get('management/v1/counter/114779358/goals',{})['goals']
+          report={'counter':114779358,'scope':'consenting audience only','periods':[]}
+          for offset in (7,14):
+              start=monday-datetime.timedelta(days=offset)
+              end=start+datetime.timedelta(days=6)
+              base={'ids':114779358,'date1':str(start),'date2':str(end),'accuracy':'full'}
+              def stats(metrics,dimensions=None):
+                  p=dict(base,metrics=metrics,limit=100)
+                  if dimensions: p['dimensions']=dimensions
+                  return get('stat/v1/data',p)
+              row={'start':str(start),'end':str(end),'traffic':stats('ym:s:users,ym:s:visits,ym:s:pageviews,ym:s:newUsers'),'daily':stats('ym:s:users,ym:s:visits','ym:s:date'),'sources':stats('ym:s:users,ym:s:visits','ym:s:trafficSource'),'goals':[]}
+              for i in range(0,len(goals),10):
+                  batch=goals[i:i+10]
+                  data=stats(','.join('ym:s:goal'+str(g['id'])+'reaches' for g in batch))
+                  row['goals'].extend({'name':g['name'],'id':g['id'],'reaches':v} for g,v in zip(batch,data['totals']))
+              report['periods'].append(row)
+          pathlib.Path('bloom-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## BLOOM aggregate weekly report\n')
+              for row in report['periods']:
+                  f.write('\n### '+row['start']+' — '+row['end']+'\n')
+                  f.write('Users / visits / views / new users: '+str(row['traffic']['totals'])+'\n\n')
+                  for g in sorted(row['goals'],key=lambda x:x['reaches'],reverse=True):
+                      f.write('- '+g['name']+': '+str(g['reaches'])+'\n')
+          PY
+      - name: Save aggregate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloom-weekly-report
+          path: bloom-report.json
+          retention-days: 30
