@@ -455,3 +455,11 @@ html[data-bloom] .atlas-insights>.row>button{flex:1 1 110px;min-height:44px;whit
 html[data-bloom] .atlas-insights>button:not(.card){white-space:normal;min-height:44px}
 html[data-bloom] .atlas-insights>button.primary{background:var(--at-ink)!important;color:var(--at-bg)!important}
 html[data-bloom] .atlas-insights>button:focus-visible,html[data-bloom] .atlas-insights textarea:focus-visible{outline:2px solid var(--at-ink);outline-offset:2px}
+
+/* v5116 readable guide */
+html[data-bloom] .bloom-guide .guide-copy{text-align:left;line-height:1.6;overflow-wrap:break-word}
+html[data-bloom] .bloom-guide .guide-copy p{margin:0 0 12px;text-align:left}
+html[data-bloom] .bloom-guide h2{text-align:center;line-height:1.3}
+html[data-bloom] .guide-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+html[data-bloom] .guide-actions button{flex:1 1 100px;max-width:180px;min-height:44px}
+#section-help-text{text-align:left;line-height:1.6;white-space:pre-line}
