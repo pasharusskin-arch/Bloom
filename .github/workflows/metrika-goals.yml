@@ -1,0 +1,94 @@
+name: BLOOM Metrika goals
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: bloom-metrika-goals
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Create missing goals
+        env:
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, time
+          token = os.environ.get('YANDEX_METRIKA_TOKEN')
+          if not token:
+              raise SystemExit('Missing repository secret')
+          url = 'https://api-metrika.yandex.net/management/v1/counter/114779358/goals'
+          def request(method='GET', payload=None):
+              req = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode() if payload else None, headers={'Authorization':'OAuth '+token,'Content-Type':'application/json'}, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as res:
+                      return json.load(res)
+              except urllib.error.HTTPError as e:
+                  raise SystemExit('Metrika API HTTP '+str(e.code))
+          goals = """consent_granted|Согласие на аналитику
+          onboarding_complete|Завершение знакомства
+          companion_selected|Выбор спутника
+          section_today|Сегодня
+          section_world|Мир
+          section_quests|Идеи Блума
+          section_journal|Дневник
+          section_character|Мой Блум
+          section_journey|Сферы жизни
+          section_info|Информация
+          section_habitHistory|История привычек
+          section_habitStats|Статистика привычек
+          section_bloomPath|Мой путь
+          morning_complete|Утренний ритуал
+          evening_complete|Вечерний ритуал
+          task_created|Создание дела
+          task_completed|Выполнение дела
+          habit_created|Создание привычки
+          habit_completed|Выполнение привычки
+          idea_completed|Выполнение идеи
+          idea_skipped|Пропуск идеи
+          idea_replaced|Замена идеи
+          idea_favorited|Идея в избранном
+          journal_created|Создание записи
+          journal_photo_added|Добавление фотографии
+          journal_calendar_used|Календарь дневника
+          journal_export|Выгрузка дневника
+          world_random_open|Случайное открытие
+          world_card_opened|Просмотр карточки
+          world_quiz_completed|Викторина
+          collection_viewed|Просмотр коллекции
+          collection_added|Пополнение коллекции
+          atlas_opened|Открытие Атласа
+          atlas_random|Случайный вопрос
+          atlas_answer_saved|Сохранение ответа
+          practice_started|Начало практики
+          practice_completed|Сохранение практики
+          balance_completed|Заполнение колеса
+          balance_repeated|Повторное заполнение колеса
+          goal_created|Создание личной цели
+          goal_progress|Прогресс личной цели
+          goal_completed|Достижение личной цели
+          reflection_completed|Завершение рефлексии
+          achievement_unlocked|Получение достижения
+          chat_opened|Открытие диалога
+          chat_message_sent|Ответ Блуму
+          coins_earned|Получение монет
+          coins_spent|Расходование монет
+          backup_created|Создание резервной копии
+          backup_restored|Восстановление резервной копии"""
+          existing = request()['goals']
+          seen = {c.get('url') for g in existing if g.get('type')=='action' for c in g.get('conditions',[]) if c.get('type')=='exact'}
+          created = skipped = 0
+          for line in goals.splitlines():
+              key, name = line.strip().split('|',1)
+              if key in seen:
+                  skipped += 1
+                  continue
+              request('POST', {'goal':{'name':name,'type':'action','conditions':[{'type':'exact','url':key}]}})
+              seen.add(key)
+              created += 1
+              print('Created:',key,flush=True)
+              time.sleep(0.5)
+          print(f'Created: {created}; existing: {skipped}')
+          PY
