@@ -431,3 +431,27 @@ html[data-bloom] .atlas-reflection{display:grid;gap:16px;min-width:0}html[data-b
 
 /* v5103 personal insights */
 .atlas-personal-grid .atlas-insight-wide{grid-column:1/-1;min-height:84px;text-align:left}.atlas-insights{display:grid;gap:12px;min-width:0}.atlas-insights>h2{margin:0}.atlas-insights label{display:grid;gap:6px}.atlas-insights textarea{width:100%;box-sizing:border-box;font-size:16px;line-height:1.6;min-height:180px}.atlas-insight-card{border-left:5px solid var(--insight-color);margin:0;overflow-wrap:anywhere}.atlas-insight-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.atlas-insight-card details{margin-top:10px}.atlas-insight-card .self-answer-text{white-space:pre-wrap;font-size:17px;line-height:1.6}.atlas-insights button{min-height:44px}
+
+/* v5112 Atlas visual polish */
+html[data-bloom] .atlas-home{display:grid;gap:18px;min-width:0}
+html[data-bloom] .atlas-home .atlas-welcome{padding:18px;line-height:1.55}
+html[data-bloom] .atlas-home .atlas-random-wide{width:100%;min-height:84px;box-sizing:border-box;gap:12px;text-align:left;white-space:normal;background:var(--at-accent)!important;color:var(--at-ink)!important;border:1px solid var(--at-border)}
+html[data-bloom] .atlas-random-wide :is(strong,small){color:inherit!important}
+html[data-bloom] .atlas-home .atlas-personal-grid button{min-width:0;overflow-wrap:anywhere}
+html[data-bloom] .atlas-insights{gap:12px;color:var(--at-ink)}
+html[data-bloom] .atlas-insights :is(h2,h3,h4,p){margin:0;line-height:1.5;overflow-wrap:anywhere;color:var(--at-ink)}
+html[data-bloom] .atlas-insights small{color:var(--at-muted);line-height:1.5}
+html[data-bloom] .atlas-insights>button.card{display:grid;gap:5px;text-align:left;padding:13px 15px;min-width:0;width:100%;white-space:normal;background:var(--at-card)!important;color:var(--at-ink)!important;border:1px solid var(--at-border);border-radius:16px;box-shadow:none}
+html[data-bloom] .atlas-insights>button.card strong{font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+html[data-bloom] .atlas-insights>button.card p{font-size:14px}
+html[data-bloom] .atlas-insights>details.card{padding:14px;min-width:0;overflow-wrap:anywhere}
+html[data-bloom] .atlas-insights details>summary{cursor:pointer;line-height:1.5;color:var(--at-ink)}
+html[data-bloom] .atlas-insights details details{margin-top:10px}
+html[data-bloom] .atlas-insights textarea{min-height:180px;padding:14px;border-radius:16px;resize:vertical;background:var(--at-card)!important;color:var(--at-ink)!important;border:1px solid var(--at-border)}
+html[data-bloom] .atlas-insights textarea::placeholder{color:var(--at-muted);opacity:1}
+html[data-bloom] .atlas-insights select{width:100%;min-height:44px;box-sizing:border-box}
+html[data-bloom] .atlas-insights>.row{display:flex;gap:10px;flex-wrap:wrap}
+html[data-bloom] .atlas-insights>.row>button{flex:1 1 110px;min-height:44px;white-space:normal}
+html[data-bloom] .atlas-insights>button:not(.card){white-space:normal;min-height:44px}
+html[data-bloom] .atlas-insights>button.primary{background:var(--at-ink)!important;color:var(--at-bg)!important}
+html[data-bloom] .atlas-insights>button:focus-visible,html[data-bloom] .atlas-insights textarea:focus-visible{outline:2px solid var(--at-ink);outline-offset:2px}
